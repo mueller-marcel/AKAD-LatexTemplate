@@ -1,0 +1,216 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[ngerman]{babel}
+\usepackage[ngerman=ngerman-x-latest]{hyphsubst} %Silbentrennung
+\usepackage[babel,german=quotes]{csquotes} %Silbentrennung
+\usepackage{microtype} %Besserer Randausgleich
+\usepackage{grffile} %Larger Range of Filenames
+\usepackage[notbib,nottoc]{tocbibind} % Anzeigen der Abbilungs- , Tabellen- und Abkürzungsverzeichnisse 
+\usepackage{epsfig} %Bilder
+\usepackage{supertabular} % A multi-page tables package
+\usepackage{wrapfig} % von Schrift umflossene Bilder und Tabellen einzufügen
+\usepackage{multirow} % Multirow Tabellen
+\usepackage[onehalfspacing]{setspace} % Zeilenabstand 1,5
+\usepackage{listings} %  source code printer
+\usepackage{mathptmx} %de­fines Adobe Times Ro­man (or equiv­a­lent) as de­fault text font, and pro­vides maths sup­port
+\usepackage{geometry} % einfach Art und Weise die Gestaltung einer Seite zu verändern
+\usepackage{textcomp} % the Text Com­pan­ion fonts
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{xurl}
+\usepackage{fancyhdr} % einfacheren Manipulation von Kopf- und Fußzeile
+\usepackage{float} % Notwendig fuer figure[h]
+\usepackage[printonlyused]{acronym} %Abkürzungen
+\usepackage{tabularx} %Tabular Erweiterung
+\usepackage{colortbl} % Farben Tabellen
+\usepackage{xcolor} % Farben Tabellen
+\usepackage{amssymb} %Fragebögen Rechtecke
+\usepackage{paralist} % Zahlenformatierung in enumerates
+\usepackage{rotating} % rotate any object of an arbitrary angle
+\interfootnotelinepenalty=10000 % Fußnoten immer auf selbe page
+\usepackage{scrextend}\deffootnote[2em]{2em}{2em}{\textsuperscript{\thefootnotemark}\,}
+\usepackage[backend=biber,style=verbose,citestyle=authoryear,dashed=false]{biblatex} % Literaturvereichnis
+\renewcommand{\labelnamepunct}{\addcolon\addspace} % Doppelpunkt nach Autorangabe
+\DeclareNameAlias{author}{family-given} %Formatierung autornamen
+\addbibresource{literatur.bib}
+\usepackage{notoccite} %Prevent trouble from citations in table of contents
+\usepackage[bottom]{footmisc}
+
+\newif\ifappendix
+\newif\iflistoffigures
+\newif\iflistoftables
+\newif\ifacronym
+\newif\iflistofformeln
+\newif\ifeidesstatt
+
+\include{Verschiedenes/einstellungen}
+\usepackage[
+    unicode,
+    pdfencoding=auto,
+	pdftitle={\Titel},
+	pdfsubject={\Betreff},
+	pdfauthor={\Name},
+	pdfkeywords={akad, assignment},
+	hyperfootnotes=false,
+	colorlinks=true,
+	linkcolor=black,
+	urlcolor=black,
+	citecolor=black
+]{hyperref}
+
+\newfloat{Formel}{H}{for}
+
+\renewcommand\UrlFont{\color{black}\rmfamily\itshape}
+\renewcommand{\familydefault}{\rmdefault}
+\newcommand{\bflabel}[1]{\normalfont{\normalsize{#1}}\hfill}
+
+% Einrückung bei neuem Absatz verhindern
+\setlength{\parindent}{0pt}
+
+% Sonstige Hilfsfunktionen
+\include{Verschiedenes/commandos}
+
+\makeatother
+
+\geometry{a4paper, left=25mm, right=20mm, top=30mm, bottom=30mm}
+\pagenumbering{Roman}
+
+\usepackage{attachfile}
+
+\begin{document}
+
+\include{Verschiedenes/Titelseite}
+
+\clearpage
+
+\normalsize
+
+
+\begin{spacing}{1.0} % Verzeichnisse werden mit einzeiligem Abstand gesetzt
+\newpage
+
+% Inhaltsverzeichnis
+\tableofcontents 
+\newpage
+
+% Abbildungsverzeichnis
+\iflistoffigures
+\listoffigures 
+\newpage
+\fi
+
+% Tabellenverzeichnis
+\iflistoftables
+\listoftables 
+\newpage
+\fi
+
+% Abkürzungsverzeichnis
+\ifacronym
+\include{Verschiedenes/abkuerzungen}
+\fi
+
+
+\end{spacing} 
+
+\clearpage
+
+\newcounter{romanPagenumber} 
+\setcounter{romanPagenumber}{\value{page}} % Roemische Seitenanzahl speichern.
+
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[LO,RE]{\Titel}
+\fancyhead[RO,LE]{\thepage}
+\fancyfoot[CO,CE]{}
+
+
+%\nocite{*} 
+
+\pagenumbering{arabic}
+
+\begin{spacing}{1.5} % Zeilenabstand: 1,5 fuer den Textteil
+
+% Einleitung
+\include{Kapitel/einleitung}
+
+%Grundlagen
+\include{Kapitel/grundlagen}
+
+%Hauppteil
+\include{Kapitel/hauptteil}
+
+%Schluss
+\include{Kapitel/schluss}
+
+\end{spacing}
+
+\clearpage
+
+\pagestyle{plain}
+
+% Literaturverzeichnis - Ab hier wieder Roemische Seitenzahlen
+\pagenumbering{Roman}
+\setcounter{page}{\theromanPagenumber}
+
+\renewcommand{\thesection}{\Alph{section}.\arabic{section}}
+\setcounter{section}{0}
+% Anhang 
+\ifappendix
+\appendix
+\input{Verschiedenes/anhang}
+\clearpage
+\fi
+
+%Literaturverzeichnis
+\section*{Literaturverzeichnis}
+\addcontentsline{toc}{section}{Literaturverzeichnis} 
+
+% print bibliography
+\printbibliography[heading=none]
+
+% Enable filters
+% \defbibfilter{books}{
+% 	type=book or
+% 	type=inbook
+% }
+
+% \printbibliography[filter=books,title={Bücher},heading=subbibliography]
+% \printbibliography[type=article,title={Zeitschriftenartikel},heading=subbibliography]
+% \printbibliography[type=report,title={Wissenschaftliche Arbeitspapiere},heading=subbibliography]
+% \printbibliography[type=online,title={Internetartikel},heading=subbibliography]
+% \printbibliography[type=inproceedings,title={Artikel aus Konferenz-/Tagungsberichten},heading=subbibliography]
+% \printbibliography[nottype=book,nottype=article,nottype=online,nottype=report,nottype=inbook,nottype=inproceedings,title={Andere},heading=subbibliography]
+
+\clearpage
+
+\ifeidesstatt
+\pagestyle{empty} 
+\thispagestyle{empty}
+\begin{center}
+{\Large Eidesstattliche Erklärung}
+\vspace*{4cm}
+
+\end{center}
+\noindent
+Ich versichere, dass ich das beiliegende Assignment selbstständig verfasst, keine anderen als die angegebenen Quellen und Hilfsmittel benutzt sowie alle wörtlich oder sinngemäß übernommenen Stellen in der Arbeit gekennzeichnet habe.
+
+\vspace{3cm}
+
+\noindent
+    \begin{minipage}[c]{5cm}
+        \centering \dotfill \\
+        Ort, Datum
+    \end{minipage}
+\hfill
+    \begin{minipage}[c]{5cm}
+        \centering \dotfill \\
+        Unterschrift
+    \end{minipage}
+
+\clearpage
+\fi
+
+\end{document}
